@@ -9,10 +9,10 @@ import json
 import pytest
 import yaml
 
-from ansible_collections.autotouch.outbound.plugins.module_utils.autotouch_api import (
+from ansible_collections.nicolonic.outbound.plugins.module_utils.autotouch_api import (
     AutotouchClient,
 )
-from ansible_collections.autotouch.outbound.plugins.modules import (
+from ansible_collections.nicolonic.outbound.plugins.modules import (
     auth_check as auth_check_mod,
     company as company_mod,
     lead as lead_mod,

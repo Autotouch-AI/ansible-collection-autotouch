@@ -175,7 +175,7 @@ options:
 
 EXAMPLES = r"""
 - name: Create a company in Autotouch
-  autotouch.outbound.company:
+  nicolonic.outbound.company:
     action: create
     name: Acme Corp
     domain: acme.com
@@ -186,20 +186,20 @@ EXAMPLES = r"""
   register: created_company
 
 - name: Fetch a company by ID
-  autotouch.outbound.company:
+  nicolonic.outbound.company:
     action: get
     company_id: "{{ created_company.company_id }}"
   register: fetched_company
 
 - name: Update company fields (domain is omitted on PATCH)
-  autotouch.outbound.company:
+  nicolonic.outbound.company:
     action: update
     company_id: "{{ created_company.company_id }}"
     industry: Enterprise Software
     employee_count: "150"
 
 - name: Query companies matching a domain
-  autotouch.outbound.company:
+  nicolonic.outbound.company:
     action: query
     search: acme.com
     qualified_only: false
@@ -207,7 +207,7 @@ EXAMPLES = r"""
   register: company_search
 
 - name: Delete companies by ID
-  autotouch.outbound.company:
+  nicolonic.outbound.company:
     action: delete
     company_ids:
       - "{{ created_company.company_id }}"
@@ -265,7 +265,7 @@ request_payload:
 """
 
 from ansible.module_utils.basic import AnsibleModule
-from ansible_collections.autotouch.outbound.plugins.module_utils.autotouch_api import (
+from ansible_collections.nicolonic.outbound.plugins.module_utils.autotouch_api import (
     AutotouchAPIError,
     AutotouchClient,
     autotouch_argument_spec,

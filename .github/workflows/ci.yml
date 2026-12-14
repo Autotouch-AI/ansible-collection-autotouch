@@ -35,12 +35,12 @@ jobs:
       - name: Install built collection and validate modules and docs
         run: |
           COLLECTIONS_ROOT="$RUNNER_TEMP/collections"
-          ansible-galaxy collection install dist/autotouch-outbound-*.tar.gz -p "$COLLECTIONS_ROOT" --force
+          ansible-galaxy collection install dist/nicolonic-outbound-*.tar.gz -p "$COLLECTIONS_ROOT" --force
           export ANSIBLE_COLLECTIONS_PATH="$COLLECTIONS_ROOT"
 
-          ansible-doc -t module autotouch.outbound.auth_check > /dev/null
-          ansible-doc -t module autotouch.outbound.lead > /dev/null
-          ansible-doc -t module autotouch.outbound.company > /dev/null
+          ansible-doc -t module nicolonic.outbound.auth_check > /dev/null
+          ansible-doc -t module nicolonic.outbound.lead > /dev/null
+          ansible-doc -t module nicolonic.outbound.company > /dev/null
 
-          cd "$COLLECTIONS_ROOT/ansible_collections/autotouch/outbound"
+          cd "$COLLECTIONS_ROOT/ansible_collections/nicolonic/outbound"
           ansible-test sanity --local --requirements --test validate-modules --test compile --test import --test yamllint

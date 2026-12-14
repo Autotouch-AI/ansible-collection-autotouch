@@ -10,7 +10,7 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
-from ansible_collections.autotouch.outbound.plugins.module_utils.autotouch_api import (
+from ansible_collections.nicolonic.outbound.plugins.module_utils.autotouch_api import (
     AutotouchAPIError,
     AutotouchClient,
     DEFAULT_BASE_URL,

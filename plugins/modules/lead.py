@@ -180,7 +180,7 @@ options:
 
 EXAMPLES = r"""
 - name: Create a lead in Autotouch
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: create
     email: alex@acme.com
     first_name: Alex
@@ -192,20 +192,20 @@ EXAMPLES = r"""
   register: created_lead
 
 - name: Fetch a lead by ID
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: get
     lead_id: "{{ created_lead.lead_id }}"
   register: fetched_lead
 
 - name: Update scalar profile fields on an existing lead
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: update
     lead_id: "{{ created_lead.lead_id }}"
     title: SVP of Sales
     notes: Confirmed Q3 evaluation timeline.
 
 - name: Add contact channels to an existing lead
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: add_contact_channels
     lead_id: "{{ created_lead.lead_id }}"
     emails:
@@ -214,14 +214,14 @@ EXAMPLES = r"""
       - "+1-212-555-0199"
 
 - name: Query leads matching a domain
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: query
     search: acme.com
     limit: 25
   register: lead_search
 
 - name: Delete leads by ID
-  autotouch.outbound.lead:
+  nicolonic.outbound.lead:
     action: delete
     lead_ids:
       - "{{ created_lead.lead_id }}"
@@ -280,7 +280,7 @@ request_payload:
 """
 
 from ansible.module_utils.basic import AnsibleModule
-from ansible_collections.autotouch.outbound.plugins.module_utils.autotouch_api import (
+from ansible_collections.nicolonic.outbound.plugins.module_utils.autotouch_api import (
     AutotouchAPIError,
     AutotouchClient,
     autotouch_argument_spec,

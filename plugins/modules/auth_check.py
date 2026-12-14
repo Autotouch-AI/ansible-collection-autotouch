@@ -47,11 +47,11 @@ options:
 
 EXAMPLES = r"""
 - name: Verify Autotouch API credentials using AUTOTOUCH_API_KEY
-  autotouch.outbound.auth_check:
+  nicolonic.outbound.auth_check:
   register: autotouch_auth
 
 - name: Verify Autotouch API credentials with explicit API key
-  autotouch.outbound.auth_check:
+  nicolonic.outbound.auth_check:
     api_key: "{{ autotouch_api_key }}"
     base_url: https://app.autotouch.ai/api
   register: autotouch_auth
@@ -79,7 +79,7 @@ auth:
 """
 
 from ansible.module_utils.basic import AnsibleModule
-from ansible_collections.autotouch.outbound.plugins.module_utils.autotouch_api import (
+from ansible_collections.nicolonic.outbound.plugins.module_utils.autotouch_api import (
     AutotouchAPIError,
     AutotouchClient,
     autotouch_argument_spec,

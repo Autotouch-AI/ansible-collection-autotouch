@@ -1,10 +1,10 @@
-# Ansible Collection - autotouch.outbound
+# Ansible Collection - nicolonic.outbound
 
 Official Ansible Galaxy collection for [Autotouch AI](https://www.autotouch.ai).
 
 Autotouch is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.
 
-Use `autotouch.outbound` to verify Autotouch API credentials and manage leads, contact channels, and companies from Ansible playbooks and automation workflows.
+Use `nicolonic.outbound` to verify Autotouch API credentials and manage leads, contact channels, and companies from Ansible playbooks and automation workflows.
 
 ## Requirements
 
@@ -17,14 +17,14 @@ Use `autotouch.outbound` to verify Autotouch API credentials and manage leads, c
 Install the collection from Ansible Galaxy:
 
 ```bash
-ansible-galaxy collection install autotouch.outbound
+ansible-galaxy collection install nicolonic.outbound
 ```
 
 Or include it in a `requirements.yml` file:
 
 ```yaml
 collections:
-  - name: autotouch.outbound
+  - name: nicolonic.outbound
     version: ">=0.1.0"
 ```
 
@@ -48,9 +48,9 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
 
 | Module | Description |
 | --- | --- |
-| `autotouch.outbound.auth_check` | Verify API credentials and inspect granted scopes (`GET /auth/check`). |
-| `autotouch.outbound.lead` | Create, read, update scalar profile fields, add contact channels, query, and delete leads. |
-| `autotouch.outbound.company` | Create, read, update (omitting `domain`), query, and delete companies. |
+| `nicolonic.outbound.auth_check` | Verify API credentials and inspect granted scopes (`GET /auth/check`). |
+| `nicolonic.outbound.lead` | Create, read, update scalar profile fields, add contact channels, query, and delete leads. |
+| `nicolonic.outbound.company` | Create, read, update (omitting `domain`), query, and delete companies. |
 
 ## Playbook Examples
 
@@ -62,7 +62,7 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
   gather_facts: false
   tasks:
     - name: Check API key and scopes
-      autotouch.outbound.auth_check:
+      nicolonic.outbound.auth_check:
       register: auth_result
 
     - name: Print authenticated workspace details
@@ -78,7 +78,7 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
   gather_facts: false
   tasks:
     - name: Create a lead
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: create
         email: alex@acme.com
         first_name: Alex
@@ -90,19 +90,19 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
       register: created_lead
 
     - name: Fetch lead by ID
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: get
         lead_id: "{{ created_lead.lead_id }}"
 
     - name: Update scalar profile fields on the lead
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: update
         lead_id: "{{ created_lead.lead_id }}"
         title: SVP of Sales
         notes: Synced from CRM automation.
 
     - name: Add email and phone contact channels
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: add_contact_channels
         lead_id: "{{ created_lead.lead_id }}"
         emails:
@@ -111,14 +111,14 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
           - "+1-212-555-0199"
 
     - name: Query leads by domain
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: query
         search: acme.com
         limit: 25
       register: queried_leads
 
     - name: Delete leads by ID
-      autotouch.outbound.lead:
+      nicolonic.outbound.lead:
         action: delete
         lead_ids:
           - "{{ created_lead.lead_id }}"
@@ -132,7 +132,7 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
   gather_facts: false
   tasks:
     - name: Create a company
-      autotouch.outbound.company:
+      nicolonic.outbound.company:
         action: create
         name: Acme Corp
         domain: acme.com
@@ -143,19 +143,19 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
       register: created_company
 
     - name: Fetch company by ID
-      autotouch.outbound.company:
+      nicolonic.outbound.company:
         action: get
         company_id: "{{ created_company.company_id }}"
 
     - name: Update company profile fields
-      autotouch.outbound.company:
+      nicolonic.outbound.company:
         action: update
         company_id: "{{ created_company.company_id }}"
         industry: Enterprise Software
         employee_count: "150"
 
     - name: Query companies
-      autotouch.outbound.company:
+      nicolonic.outbound.company:
         action: query
         search: acme.com
         qualified_only: false
@@ -163,7 +163,7 @@ All requests target `https://app.autotouch.ai/api` by default (configurable via 
       register: queried_companies
 
     - name: Delete companies by ID
-      autotouch.outbound.company:
+      nicolonic.outbound.company:
         action: delete
         company_ids:
           - "{{ created_company.company_id }}"
