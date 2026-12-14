@@ -1,0 +1,3 @@
+plugins/modules/auth_check.py validate-modules:missing-gplv3-license
+plugins/modules/company.py validate-modules:missing-gplv3-license
+plugins/modules/lead.py validate-modules:missing-gplv3-license

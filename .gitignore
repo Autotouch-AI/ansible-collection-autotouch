@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.tar.gz
+tests/output/
+.DS_Store
+.env
+.env.*
+dist/

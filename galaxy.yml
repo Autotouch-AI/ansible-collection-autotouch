@@ -1,0 +1,34 @@
+namespace: autotouch
+name: outbound
+version: 0.1.0
+readme: README.md
+authors:
+  - "Autotouch AI <support@autotouch.ai>"
+description: >-
+  Official Ansible collection for Autotouch AI outbound sales engagement:
+  verify API authentication and manage leads, contact channels, and companies.
+license:
+  - MIT
+tags:
+  - sales
+  - outbound
+  - b2b
+  - crm
+  - prospecting
+  - autotouch
+dependencies: {}
+repository: https://github.com/Autotouch-AI/ansible-collection-autotouch
+homepage: https://www.autotouch.ai
+documentation: https://www.autotouch.ai/docs/api
+issues: https://github.com/Autotouch-AI/ansible-collection-autotouch/issues
+build_ignore:
+  - .git
+  - .github
+  - .gitignore
+  - .pytest_cache
+  - .venv
+  - __pycache__
+  - "*.pyc"
+  - "*.tar.gz"
+  - tests/output
+  - dist
